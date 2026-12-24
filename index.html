@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenKitsap</title>
+<meta name="description" content="Free, independent tools that make public information about Kitsap County, WA easier to find and understand.">
+<meta property="og:title" content="OpenKitsap">
+<meta property="og:description" content="Free, independent tools that make public information about Kitsap County, WA easier to find and understand.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openkitsap.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%233d7a2f' stroke-width='6'/%3E%3C/svg%3E">
+<style>
+/* Look matches budget.openkitsap.org and housing.openkitsap.org. */
+:root {
+  color-scheme: light;
+  --ink: #1d232b;
+  --muted: #5f6873;
+  --line: #e3e0da;
+  --paper: #fbfaf7;
+  --panel: #ffffff;
+  --accent: #3d7a2f;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #eceae6; --muted: #a2a8af; --line: #33363a;
+    --paper: #0f1113; --panel: #191919; --accent: #a3d977;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); line-height: 1.45; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+
+.top { padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.top h1 { margin: 0; font-size: 19px; }
+.top p { margin: 1px 0 0; color: var(--muted); font-size: 13px; }
+
+main { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 8px 20px 40px; }
+section { padding-top: 26px; }
+section > h2 { margin: 0 0 10px; font-size: 24px; }
+.intro { padding-top: 34px; }
+.intro .lede { max-width: 24em; margin: 0 0 12px; font-size: 30px; line-height: 1.2; font-weight: 650; }
+.intro p { max-width: 42em; margin: 0; color: var(--muted); font-size: 15.5px; }
+
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.tool { position: relative; display: flex; flex-direction: column; }
+.tool:hover { border-color: var(--accent); }
+.tool svg { width: 36px; height: 36px; margin-bottom: 10px; }
+.tool h3 { margin: 0 0 4px; font-size: 17px; }
+.tool h3 a { color: inherit; text-decoration: none; }
+.tool h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; } /* whole card is the link */
+.tool h3 a:focus-visible { outline: none; }
+.tool h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.tool .url { margin: auto 0 0; color: var(--accent); font-size: 13.5px; font-weight: 600; }
+
+.about { font-size: 14.5px; }
+.about p { margin: 0; }
+.about p + p { margin-top: 10px; }
+
+.foot { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px; border-top: 1px solid var(--line); }
+
+@media (max-width: 680px) {
+  .tools { grid-template-columns: 1fr; }
+  .intro .lede { font-size: 24px; }
+}
+@media (prefers-color-scheme: dark) {
+  .on-dark { fill: #6f93c9; } /* the housing icon's navy dot disappears on a dark card */
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>OpenKitsap</h1>
+  <p>Public information about Kitsap County, made easier to use</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h2 class="lede">See what's happening in Kitsap County, from the public record.</h2>
+    <p>Budgets, permits and other local records are public, but they're often spread across long PDFs and hard-to-search databases. OpenKitsap turns them into free tools that anyone can explore.</p>
+  </section>
+
+  <section aria-labelledby="tools-title">
+    <h2 id="tools-title">Tools</h2>
+    <div class="tools">
+      <article class="card tool">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="14" width="6" height="14" rx="1.5" fill="#257de0"/><rect x="13" y="8" width="6" height="20" rx="1.5" fill="#0b5d6b"/><rect x="22" y="18" width="6" height="10" rx="1.5" fill="#f47230"/></svg>
+        <h3><a href="https://budget.openkitsap.org">Kitsap County Budget Explorer</a></h3>
+        <p>Where the county's money goes, how spending has changed since 2016, what each department does, and how to weigh in on the next budget.</p>
+        <p class="url" aria-hidden="true">budget.openkitsap.org →</p>
+      </article>
+
+      <article class="card tool">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="13" r="8" fill="#5b2f86"/><circle cx="22" cy="20" r="6" fill="#c98a1b"/><circle class="on-dark" cx="21" cy="8" r="4" fill="#0b2545"/></svg>
+        <h3><a href="https://housing.openkitsap.org">Kitsap Housing Tracker</a></h3>
+        <p>A map of where new homes are being planned and built, from application to completion. Covers unincorporated Kitsap County and Poulsbo so far.</p>
+        <p class="url" aria-hidden="true">housing.openkitsap.org →</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="card about">
+      <p>OpenKitsap is an independent project. It isn't affiliated with Kitsap County or any other local government.</p>
+      <p>Spot a mistake, have an idea, or want to get in touch? Please <a href="https://github.com/monkeywithacupcake/openkitsap_home/issues">open an issue on GitHub</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  OpenKitsap · not an official county site · <a href="https://github.com/monkeywithacupcake/openkitsap_home">Code on GitHub</a>
+</footer>
+</body>
+</html>
